@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الهدايا الثلاث</title>
+<style>
+*{box-sizing:border-box;font-family:"Cairo", sans-serif;margin:0;padding:0;}
+body{background:#000;display:flex;justify-content:center;align-items:center;flex-direction:column;min-height:100vh;}
+.hidden{display:none;}
+.page{width:100%;height:100vh;position:relative;display:flex;justify-content:center;align-items:center;flex-direction:column;background-size:cover;background-position:center;}
+.message-box{background:rgba(255,182,193,0.9);padding:25px 35px;border-radius:25px;text-align:center;max-width:700px;color:#800000;font-size:22px;line-height:1.6;}
+img.card{width:220px;margin:10px;border-radius:20px;cursor:pointer;}
+button{padding:14px 30px;font-size:20px;margin-top:20px;border:none;border-radius:30px;background:#ffc0cb;cursor:pointer;}
+button:hover{background:#ff9db0;}
+#floatingHearts{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:9999;}
+.heart{position:absolute;background:url('heart_small.png') no-repeat center;background-size:contain;animation:floatUp linear forwards;}
+@keyframes floatUp{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(-100vh);opacity:0;}}
+</style>
+</head>
+<body>
+
+<!-- واجهة 1 -->
+<div id="page1" class="page" style="background:url('bg1.jpg') no-repeat center center;">
+  <div class="message-box">
+    مرحبا! هذه رسالتك الطويلة للواجهة الأولى ❤️
+    <br><br>
+    <img src="img1.jpg" class="card">
+    <img src="img2.jpg" class="card">
+  </div>
+  <audio id="music1" src="music1.mp3" loop autoplay></audio>
+  <button onclick="nextPage(1)">التالي</button>
+</div>
+
+<!-- واجهة 2 -->
+<div id="page2" class="page hidden" style="background:url('bg2.jpg') no-repeat center center;">
+  <div class="message-box">
+    هذه واجهة الصور الثلاث ❤️
+    <br><br>
+    <img src="group1.jpg" class="card">
+    <img src="group2.jpg" class="card">
+    <img src="group3.jpg" class="card">
+    <br><br>
+    <!-- الرسمات العشوائية -->
+    <img src="draw1.png" class="card" style="width:80px;position:absolute;top:50px;left:30px;">
+    <img src="draw2.png" class="card" style="width:80px;position:absolute;top:100px;right:50px;">
+    <img src="draw3.png" class="card" style="width:80px;position:absolute;top:200px;left:150px;">
+    <img src="draw4.png" class="card" style="width:80px;position:absolute;bottom:120px;left:50px;">
+    <img src="draw5.png" class="card" style="width:80px;position:absolute;bottom:80px;right:80px;">
+    <img src="draw6.png" class="card" style="width:80px;position:absolute;top:250px;right:150px;">
+  </div>
+  <button onclick="nextPage(2)">التالي</button>
+</div>
+
+<!-- واجهة 3 -->
+<div id="page3" class="page hidden" style="background:url('bg3.jpg') no-repeat center center;">
+  <div class="message-box">
+    هذه الواجهة الثالثة برسالة طويلة بالعربي ❤️
+    <br><br>
+    <img src="img_final.jpg" class="card">
+  </div>
+  <button onclick="saveGift()">حفظ الهدايا</button>
+</div>
+
+<div id="floatingHearts"></div>
+
+<script>
+// إدارة الصفحات
+let currentPage=1;
+function nextPage(num){
+  document.getElementById('page'+num).classList.add('hidden');
+  if(num===1){document.getElementById('music1').pause();}
+  currentPage=num+1;
+  document.getElementById('page'+currentPage).classList.remove('hidden');
+}
+
+// قلوب صغيرة عشوائية
+function createHeart(){
+  const heart=document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left=Math.random()*100+'vw';
+  const size=20+Math.random()*20;
+  heart.style.width=size+'px';
+  heart.style.height=size+'px';
+  const duration=4000+Math.random()*3000;
+  heart.style.animationDuration=duration+'ms';
+  document.getElementById('floatingHearts').appendChild(heart);
+  setTimeout(()=>heart.remove(),duration);
+}
+setInterval(createHeart,500);
+
+// حفظ الهدايا كـ ZIP (نسخ الصور والصوت)
+function saveGift(){
+  alert("خاصية الحفظ تعمل إذا ضفت مكتبة JSZip لتحويل الصور والأصوات إلى ZIP.");
+}
+
+</script>
+</body>
+</html>
